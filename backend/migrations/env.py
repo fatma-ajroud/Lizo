@@ -2,7 +2,8 @@ from alembic import context
 
 # Importing the models registers their tables on Base.metadata.
 import app.accounts.models
-import app.invoices.models  # noqa: F401
+import app.invoices.models
+import app.invoices.run_models  # noqa: F401
 from app.config import Settings
 from app.db import Base, make_engine
 
