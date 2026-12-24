@@ -8,10 +8,13 @@ Lizo reads English and French invoices and shows where every value came from.
 
 ## Run the backend
 
-You need [uv](https://docs.astral.sh/uv/), which also installs Python for you.
+You need [uv](https://docs.astral.sh/uv/), which also installs Python for you, and
+[Docker](https://www.docker.com/products/docker-desktop/) for the database.
 
 ```bash
+docker compose up -d --wait
 cd backend
+cp .env.example .env
 uv sync
 uv run uvicorn app.main:app --reload
 ```

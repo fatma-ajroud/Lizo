@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: lizo
+      # Only protects a database that nobody outside this computer can reach.
+      POSTGRES_PASSWORD: lizo-local
+      POSTGRES_DB: lizo
+    ports:
+      # 127.0.0.1 keeps the database closed to other computers on the network.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lizo -d lizo"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  db-data:
