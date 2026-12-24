@@ -1,5 +1,7 @@
 # Lizo
 
+[![Checks](https://github.com/fatma-ajroud/Lizo/actions/workflows/ci.yml/badge.svg)](https://github.com/fatma-ajroud/Lizo/actions/workflows/ci.yml)
+
 Lizo reads English and French invoices and shows where every value came from.
 
 > Early development: only the first building blocks are here.
