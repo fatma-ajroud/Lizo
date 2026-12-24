@@ -22,3 +22,12 @@ Then open <http://127.0.0.1:8000/api/health>.
 cd backend
 uv run pytest
 ```
+
+## Check the code
+
+```bash
+cd backend
+uv run ruff format
+uv run ruff check
+uv run mypy
+```
