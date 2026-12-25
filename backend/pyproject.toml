@@ -19,6 +19,7 @@ dependencies = [
 dev = [
     "httpx2>=2.18,<3",
     "mypy>=2.5,<3",
+    "pooch>=1.9,<2",
     "pytest>=9.2,<10",
     "ruff>=0.17,<0.18",
     "types-dateparser>=1.5,<2",
@@ -41,6 +42,11 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
 strict = true
-files = ["app", "migrations", "tests"]
+files = ["app", "evaluation", "migrations", "tests"]
 # Teaches mypy that settings are filled from the environment.
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# pooch does not describe its types.
+module = "pooch"
+ignore_missing_imports = true
