@@ -3,32 +3,44 @@
 import re
 from decimal import Decimal
 
-from app.extraction.currencies import remove_currency
+from app.extraction.currencies import currency_decimals, split_currency
 
 # Every sign used as a space between thousands: no-break, narrow no-break, thin, apostrophes.
 _SPACES = re.compile("[\u00a0\u202f\u2009'\u2019]")
+# The longer dashes and the mathematical minus sign.
+_DASHES = re.compile("[\u2013\u2014\u2212]")
 
 
 def parse_amount(text: str, decimals: int = 2) -> Decimal | None:
-    """Read an amount in English or French style. Unclear text gives None, never a guess."""
-    text = _SPACES.sub(" ", text).replace("\u2212", "-").strip()
+    """Read an amount in English or French style. Unclear text gives None, never a guess.
 
-    negative = text.startswith("(") and text.endswith(")")
-    if negative:
-        text = text[1:-1]
+    decimals is used when no currency is printed next to the amount.
+    """
+    text = _DASHES.sub("-", _SPACES.sub(" ", text))
 
-    text = remove_currency(text)
-    if text.startswith("-"):
-        negative = True
-        text = remove_currency(text.removeprefix("-"))
-    elif text.endswith("-"):
-        negative = True
-        text = remove_currency(text.removesuffix("-"))
+    # The currency can be outside the minus sign, "$-5", or inside it, "-$5".
+    text, currency = split_currency(text)
+    text, negative = _split_minus(text)
+    if currency is None:
+        text, currency = split_currency(text)
+    if currency is not None:
+        decimals = currency_decimals(currency)
 
     number = _plain_number(text, decimals)
     if number is None:
         return None
     return -Decimal(number) if negative else Decimal(number)
+
+
+def _split_minus(text: str) -> tuple[str, bool]:
+    """Accountants write a negative amount as "-5", "5-" or "(5)"."""
+    if text.startswith("(") and text.endswith(")"):
+        return text[1:-1].strip(), True
+    if text.startswith("-"):
+        return text[1:].strip(), True
+    if text.endswith("-"):
+        return text[:-1].strip(), True
+    return text, False
 
 
 def _plain_number(text: str, decimals: int) -> str | None:

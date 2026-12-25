@@ -20,6 +20,11 @@ from app.extraction.amounts import parse_amount
         ("1,234", 2, "1234"),
         ("1,234", 3, "1.234"),
         ("12 345,678 DT", 3, "12345.678"),
+        # A currency printed next to the amount wins over the number we were given.
+        ("10.000 DT", 2, "10.000"),
+        ("1,234 €", 3, "1234"),
+        ("¥1,234", 2, "1234"),
+        ("R 22 962,88", 2, "22962.88"),
         ("0,123", 2, "0.123"),  # a unit price: thousands never start with 0
         ("500 $US", 2, "500"),
         ("SEK 1,500.00", 2, "1500.00"),
@@ -28,6 +33,9 @@ from app.extraction.amounts import parse_amount
         ("-120,00", 2, "-120.00"),
         ("-$120.00", 2, "-120.00"),
         ("120,00-", 2, "-120.00"),
+        ("-N$91.52", 2, "-91.52"),
+        ("(120.00) EUR", 2, "-120.00"),
+        ("\u2013120,00", 2, "-120.00"),  # \u2013 is a longer dash
         # Zero is a real amount.
         ("0,00", 2, "0.00"),
     ],
@@ -37,7 +45,8 @@ def test_amounts_are_read_exactly(text: str, decimals: int, expected: str) -> No
 
 
 @pytest.mark.parametrize(
-    "text", ["", "N/A", "abc", "--", "12,34,5", "1 2 3", "Total 120,00", "1234,567", "-5-"]
+    "text",
+    ["", "N/A", "abc", "--", "12,34,5", "1 2 3", "Total 120,00", "1234,567", "-5-", "sur 20"],
 )
 def test_an_unreadable_amount_is_none_and_never_zero(text: str) -> None:
     assert parse_amount(text) is None
