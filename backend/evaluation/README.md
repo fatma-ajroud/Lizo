@@ -2,7 +2,7 @@
 
 Lizo's accuracy is measured on 120 invoices: 60 in English and 60 in French. Half of them are clean files, and the others are scans and photos. All of them are synthetic, so no real person or company's data is used.
 
-`manifest.json` lists each invoice with its link, its fingerprint (SHA-256) and the correct answers. The files are downloaded, never committed:
+`manifest.json` lists each invoice with its link, its fingerprint (SHA-256) and the correct answers. The files are downloaded, never committed. Run every command on this page from the `backend` folder:
 
 ```
 uv run python -m evaluation.download
@@ -10,10 +10,10 @@ uv run python -m evaluation.download
 
 ## Two halves
 
-- **tune** (67 files): used while improving Lizo.
-- **report** (53 files): used only to publish results, so Lizo is not graded on invoices it was adjusted for.
+- **tune** (69 files): used while improving Lizo.
+- **report** (51 files): used only to publish results, so Lizo is not graded on invoices it was adjusted for.
 
-Some files are the same invoice in several conditions. They share a `group`, and a whole group is always in the same half.
+Some files are the same invoice in several conditions, and some sellers sent several invoices. Everything from one seller is always in the same half.
 
 ## Measure accuracy
 
@@ -34,6 +34,8 @@ The `empty` pipeline answers nothing. It is the starting point that every real p
 
 ## Limits
 
+- Every test invoice shows all seven values, so these results do not measure how often Lizo invents a value that is not there.
+- **Net** is the subtotal printed on the invoice. On seven invoices, net plus tax does not equal the total, because of a discount, shipping or a credit.
 - Synthetic invoices are more regular than real ones, so expect lower accuracy on real invoices.
 - An early comparison of text readers and language models used all 120 files, before this split existed.
 

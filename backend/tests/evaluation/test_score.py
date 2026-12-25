@@ -29,6 +29,7 @@ def outcome_of(field: FieldName, value: str | None) -> Outcome:
         (FieldName.ISSUE_DATE, "2024-05-22"),
         (FieldName.CURRENCY, "EUR"),
         (FieldName.NUMBER, "fac 2024 001"),
+        (FieldName.NUMBER, "FAC2024001"),
         (FieldName.SELLER, "SOCIETE GENERALE"),
         (FieldName.SELLER, "Societe Generaie"),  # one misread letter
     ],
@@ -57,6 +58,11 @@ def test_wrong_answers(field: FieldName, value: str) -> None:
 def test_no_answer_is_missing_and_never_wrong() -> None:
     assert outcome_of(FieldName.TOTAL, None) is Outcome.MISSING
     assert score_case(EXPECTED, {})[FieldName.TOTAL] is Outcome.MISSING
+
+
+def test_no_answer_cannot_be_verified() -> None:
+    with pytest.raises(ValueError, match="verified"):
+        Answer(None, Confidence.VERIFIED)
 
 
 def test_no_answer_is_right_when_the_invoice_shows_nothing() -> None:

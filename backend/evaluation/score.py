@@ -32,6 +32,11 @@ class Answer:
     value: str | None
     confidence: Confidence
 
+    def __post_init__(self) -> None:
+        # Otherwise, empty answers would make the safety figure look better than it is.
+        if self.value is None and self.confidence is Confidence.VERIFIED:
+            raise ValueError("an empty answer cannot be verified")
+
 
 NO_ANSWER = Answer(None, Confidence.UNKNOWN)
 
@@ -115,7 +120,11 @@ def _matches(expected: str | date | Decimal, value: str, field: FieldName) -> bo
     if field is FieldName.SELLER:
         similarity = fuzz.ratio(normalize_text(value), normalize_text(expected))
         return similarity >= SELLER_SIMILARITY
-    return normalize_text(value) == normalize_text(expected)
+    return _letters_and_digits(value) == _letters_and_digits(expected)
+
+
+def _letters_and_digits(text: str) -> str:
+    return normalize_text(text).replace(" ", "")
 
 
 def _tally(results: list[Result]) -> Tally:

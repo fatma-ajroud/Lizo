@@ -13,8 +13,11 @@ TUNE = load_cases("tune")
 REPORT = load_cases("report")
 
 
-def test_versions_of_one_invoice_are_never_in_both_halves() -> None:
+def test_no_invoice_or_seller_is_in_both_halves() -> None:
     assert {case.group for case in TUNE}.isdisjoint(case.group for case in REPORT)
+    assert {case.expected.seller for case in TUNE}.isdisjoint(
+        case.expected.seller for case in REPORT
+    )
 
 
 def test_every_invoice_is_listed_once() -> None:

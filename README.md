@@ -48,6 +48,8 @@ Then open <http://localhost:5173>.
 
 ## Run the tests
 
+The backend tests need the database and the `.env` file from "Run the backend".
+
 ```bash
 cd backend
 uv run pytest
@@ -55,6 +57,10 @@ uv run pytest
 cd ../web
 npm test
 ```
+
+## Measure accuracy
+
+Lizo is tested on 120 invoices with known answers. See [how accuracy is measured](backend/evaluation/README.md).
 
 ## Check the code
 

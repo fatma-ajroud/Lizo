@@ -14,10 +14,10 @@ def test_empty_pipeline_finds_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(command, "fetch", no_download)
     report = command.evaluate("empty", "tune")
 
-    assert report.overall.invoices == 67
+    assert report.overall.invoices == 69
     assert report.overall.correct == report.overall.wrong == 0
     assert report.overall.accuracy == 0
 
     table = as_markdown(report)
-    assert "| **All** | 67 | 0.0% | 0 | 469 | none verified |" in table
+    assert "| **All** | 69 | 0.0% | 0 | 483 | none verified |" in table
     assert "| fr | " in table

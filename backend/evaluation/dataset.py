@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 import pooch
 from pydantic import BaseModel, ConfigDict, TypeAdapter
 
+from app.extraction.text import normalize_text
+
 Split = Literal["tune", "report"]
 
 MANIFEST = Path(__file__).with_name("manifest.json")
@@ -45,8 +47,9 @@ class Case(BaseModel):
 
     @property
     def split(self) -> Split:
-        """Choose the half from the group's name, so an invoice never changes sides."""
-        fingerprint = hashlib.sha256(self.group.encode()).hexdigest()
+        """Choose the half from the seller's name, so a layout is never in both."""
+        seller = normalize_text(self.expected.seller or self.group)
+        fingerprint = hashlib.sha256(seller.encode()).hexdigest()
         return "tune" if int(fingerprint, 16) % 100 < TUNE_PERCENT else "report"
 
 
