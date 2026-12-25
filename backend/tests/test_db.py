@@ -2,6 +2,7 @@ from collections.abc import Iterator
 
 import pytest
 from sqlalchemy import Engine, text
+from sqlalchemy.exc import DBAPIError
 
 from app.db import session_scope
 
@@ -13,6 +14,14 @@ def notes(engine: Engine) -> Iterator[None]:
     yield
     with engine.begin() as connection:
         connection.execute(text("DROP TABLE notes"))
+
+
+@pytest.mark.usefixtures("notes")
+def test_errors_do_not_repeat_the_saved_text(engine: Engine) -> None:
+    with pytest.raises(DBAPIError) as error, session_scope(engine) as session:
+        session.execute(text("INSERT INTO missing_table VALUES (:body)"), {"body": "PRIVATE"})
+
+    assert "PRIVATE" not in str(error.value)
 
 
 def count_notes(engine: Engine) -> int:

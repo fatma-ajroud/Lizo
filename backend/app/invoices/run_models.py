@@ -76,6 +76,7 @@ class FieldValueRow(Base):
     __tablename__ = "field_values"
     __table_args__ = (
         CheckConstraint("(value IS NULL) = (confidence = 'unknown')", name="unknown_is_empty"),
+        CheckConstraint("value <> ''", name="not_blank"),
     )
 
     run_id: Mapped[uuid.UUID] = mapped_column(

@@ -1,6 +1,8 @@
 services:
   db:
     image: postgres:18.7
+    # Keeps the text of invoices out of the database's own logs.
+    command: postgres -c log_error_verbosity=terse -c log_min_error_statement=panic
     environment:
       POSTGRES_USER: lizo
       # Only protects a database that nobody outside this computer can reach.

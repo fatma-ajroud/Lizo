@@ -93,6 +93,22 @@ def test_only_an_empty_value_is_unknown(
         session.flush()
 
 
+def test_a_blank_value_is_refused(session: Session, run: Run) -> None:
+    session.add(
+        FieldValueRow(
+            run_id=run.id,
+            field=FieldName.TOTAL,
+            value="",
+            confidence=Confidence.VERIFIED,
+            reason="",
+            word_ids=[],
+        )
+    )
+
+    with pytest.raises(IntegrityError, match="ck_field_values_not_blank"):
+        session.flush()
+
+
 def test_a_word_outside_the_page_is_refused(session: Session, run: Run) -> None:
     session.add(word(run.id, x1=1.2))
 

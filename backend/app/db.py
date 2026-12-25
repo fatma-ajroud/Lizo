@@ -34,7 +34,8 @@ def text_enum(values: type[StrEnum], name: str) -> Enum:
 
 def make_engine(database_url: str) -> Engine:
     # pool_pre_ping replaces connections that died, for example after a database restart.
-    return create_engine(database_url, pool_pre_ping=True)
+    # hide_parameters keeps the text of invoices out of error messages.
+    return create_engine(database_url, pool_pre_ping=True, hide_parameters=True)
 
 
 @contextmanager
