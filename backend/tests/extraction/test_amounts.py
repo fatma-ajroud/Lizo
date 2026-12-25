@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from app.extraction.values import currency_decimals, parse_amount, parse_currency
+from app.extraction.amounts import parse_amount
 
 
 @pytest.mark.parametrize(
@@ -41,31 +41,3 @@ def test_amounts_are_read_exactly(text: str, decimals: int, expected: str) -> No
 )
 def test_an_unreadable_amount_is_none_and_never_zero(text: str) -> None:
     assert parse_amount(text) is None
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("€", "EUR"),
-        ("eur", "EUR"),
-        ("£", "GBP"),
-        ("$", "USD"),
-        ("US$", "USD"),
-        ("$US", "USD"),  # French style
-        ("$CA", "CAD"),
-        ("DT", "TND"),
-        (" TND ", "TND"),
-        ("SEK", "SEK"),
-        ("Total", None),
-        ("", None),
-    ],
-)
-def test_currencies(text: str, expected: str | None) -> None:
-    assert parse_currency(text) == expected
-
-
-@pytest.mark.parametrize(
-    ("code", "expected"), [("EUR", 2), ("USD", 2), ("TND", 3), ("JPY", 0), ("KWD", 3)]
-)
-def test_number_of_decimals_depends_on_the_currency(code: str, expected: int) -> None:
-    assert currency_decimals(code) == expected

@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from app.extraction.values import parse_date
+from app.extraction.dates import parse_date
 
 
 @pytest.mark.parametrize(
