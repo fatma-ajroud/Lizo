@@ -32,7 +32,8 @@ uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
 
-Then open <http://127.0.0.1:8000/api/health>.
+Then open <http://127.0.0.1:8000/docs>. This page lists every address of the API and lets you try them,
+for example to upload a PDF invoice.
 
 ## Run the web app
 
