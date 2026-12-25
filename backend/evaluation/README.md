@@ -15,6 +15,23 @@ uv run python -m evaluation.download
 
 Some files are the same invoice in several conditions. They share a `group`, and a whole group is always in the same half.
 
+## Measure accuracy
+
+```
+uv run python -m evaluation --split tune --pipeline empty
+```
+
+Each value gets one of four outcomes:
+
+- **correct**: amounts, dates and currencies must match exactly. Invoice numbers may only differ in capitals and punctuation. Seller names may have a misread letter (90% similar).
+- **wrong**: a different value, or a value the invoice does not show.
+- **missing**: Lizo gave no answer, but the invoice shows one.
+- **correctly empty**: Lizo gave no answer, and the invoice shows none.
+
+The figure to watch is **verified but wrong**: how often a value that Lizo marked Verified is wrong.
+
+The `empty` pipeline answers nothing. It is the starting point that every real pipeline must beat.
+
 ## Limits
 
 - Synthetic invoices are more regular than real ones, so expect lower accuracy on real invoices.
