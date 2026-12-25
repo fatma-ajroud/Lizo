@@ -24,6 +24,9 @@ services:
     environment:
       # Inside Docker, "db" is the address of the database service above.
       LIZO_DATABASE_URL: postgresql+psycopg://lizo:lizo-local@db:5432/lizo
+      LIZO_STORAGE_DIR: /data
+    volumes:
+      - file-data:/data
     depends_on:
       db:
         condition: service_healthy
@@ -53,3 +56,4 @@ services:
 
 volumes:
   db-data:
+  file-data:

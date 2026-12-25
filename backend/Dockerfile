@@ -14,7 +14,8 @@ COPY migrations ./migrations
 COPY app ./app
 
 # Run as an ordinary user, so a break-in would not get administrator rights.
-RUN useradd --system lizo
+# /data holds the uploaded files, and this user must be allowed to write there.
+RUN useradd --system lizo && mkdir /data && chown lizo /data
 USER lizo
 
 ENV PATH="/app/.venv/bin:$PATH"
