@@ -6,13 +6,25 @@ Lizo reads English and French invoices and shows where every value came from.
 
 > Early development: only the first building blocks are here.
 
-## Run the backend
+## Start Lizo
 
-You need [uv](https://docs.astral.sh/uv/), which also installs Python for you, and
-[Docker](https://www.docker.com/products/docker-desktop/) for the database.
+You need [Docker](https://www.docker.com/products/docker-desktop/).
 
 ```bash
-docker compose up -d --wait
+docker compose up -d --build --wait
+```
+
+Then open <http://localhost:8080>. To stop it, run `docker compose stop`.
+
+The next two sections are for changing the code: they restart by themselves when you save a file.
+
+## Run the backend
+
+You need [uv](https://docs.astral.sh/uv/), which also installs Python for you, and Docker for the
+database.
+
+```bash
+docker compose up -d --wait db
 cd backend
 cp .env.example .env
 uv sync

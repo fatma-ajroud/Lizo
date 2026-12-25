@@ -17,5 +17,37 @@ services:
       timeout: 3s
       retries: 15
 
+  api:
+    build: backend
+    environment:
+      # Inside Docker, "db" is the address of the database service above.
+      LIZO_DATABASE_URL: postgresql+psycopg://lizo:lizo-local@db:5432/lizo
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health")
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  web:
+    build: web
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true # nginx remembers the backend's address, so refresh it when that changes
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
 volumes:
   db-data:
