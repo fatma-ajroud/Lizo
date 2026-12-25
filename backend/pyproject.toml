@@ -5,6 +5,7 @@ description = "Reads invoices and shows where every value came from"
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20,<2",
+    "anyascii>=0.3.3,<0.4",
     "babel>=2.19,<3",
     "dateparser>=1.5,<2",
     "fastapi>=0.168,<0.169",
