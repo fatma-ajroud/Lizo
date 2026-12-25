@@ -11,6 +11,7 @@ dependencies = [
     "fastapi>=0.168,<0.169",
     "psycopg[binary]>=3.3,<4",
     "pydantic-settings>=2.16,<3",
+    "pypdfium2>=5.16,<6",
     "sqlalchemy>=2.1,<2.2",
     "uvicorn>=0.58,<0.59",
 ]
@@ -22,8 +23,10 @@ dev = [
     "pooch>=1.9,<2",
     "pytest>=9.2,<10",
     "rapidfuzz>=4,<5",
+    "reportlab>=5.2,<6",
     "ruff>=0.17,<0.18",
     "types-dateparser>=1.5,<2",
+    "types-reportlab>=5.1,<6",
 ]
 
 [tool.uv]
@@ -43,11 +46,12 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
 strict = true
+explicit_package_bases = true # so tests can share helpers, such as tests/make_pdf.py
 files = ["app", "evaluation", "migrations", "tests"]
 # Teaches mypy that settings are filled from the environment.
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-# pooch does not describe its types.
-module = "pooch"
+# These libraries do not describe their types.
+module = ["pooch", "pypdfium2.*"]
 ignore_missing_imports = true
