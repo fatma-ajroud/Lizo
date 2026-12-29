@@ -163,6 +163,8 @@ def test_a_value_can_be_under_its_label(text: str, field: FieldName, value: str)
     [
         ("Facture n°FA-2023-16", "FA-2023-16"),
         ("Numéro N°8667", "N°8667"),
+        ("Facture numéro : 2025/0133", "2025/0133"),
+        ("FACTURE\nn° FA250605", "FA250605"),
         ("Invoice #: BW-7", "BW-7"),
         ("Invoice #BW-7", "BW-7"),
         ("Invoice BW-7", "BW-7"),
@@ -214,6 +216,18 @@ def test_the_customer_is_never_the_seller() -> None:
     """
 
     assert FieldName.SELLER not in suggest(page(text))
+
+
+@pytest.mark.parametrize(
+    ("line", "seller"),
+    [
+        ("Éditions Lunaire SAS - 73 avenue de la Gare", "Éditions Lunaire SAS"),
+        ("Dupont - Martin SAS", "Dupont - Martin SAS"),
+        ("Erongo Tyre & Parts (Pty) Ltd", "Erongo Tyre & Parts (Pty) Ltd"),
+    ],
+)
+def test_the_address_is_not_part_of_the_name(line: str, seller: str) -> None:
+    assert suggest(page(line)) == {FieldName.SELLER: seller}
 
 
 def test_a_company_at_the_bottom_is_not_the_seller() -> None:

@@ -8,6 +8,7 @@ from app.extraction.value_readers import Value
 
 TOP_OF_THE_PAGE = 1 / 3
 SAME_COLUMN = 0.02  # small differences in position, as a part of the page's width
+DASHES = {"-", "–", "—"}
 
 
 def find_seller(lines: Iterable[Sequence[Part]]) -> Value | None:
@@ -18,6 +19,7 @@ def find_seller(lines: Iterable[Sequence[Part]]) -> Value | None:
         if first.page != 1 or first.y0 > TOP_OF_THE_PAGE:
             return None
 
+        column = _without_address(column)
         names = [name for part in column for name in part.names]
         if _is_customer_label(names):
             customer_columns.append(first.x0)
@@ -28,6 +30,15 @@ def find_seller(lines: Iterable[Sequence[Part]]) -> Value | None:
             words = tuple(dict.fromkeys(part.word for part in column))
             return Value(" ".join(word.text for word in words), words)
     return None
+
+
+def _without_address(column: list[Part]) -> list[Part]:
+    """Cut "Dupont SAS - 12 rue des Lilas" at the dash, but keep "Dupont - Martin SAS" whole."""
+    for index in range(1, len(column)):
+        before = column[index - 1].names
+        if column[index].word.text in DASHES and before and before[-1] in LEGAL_FORMS:
+            return column[:index]
+    return column
 
 
 def _is_customer_label(names: Sequence[str]) -> bool:

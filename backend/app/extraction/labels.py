@@ -11,9 +11,10 @@ LABELS: dict[FieldName, tuple[tuple[str, ...], ...]] = {
         (
             "invoice no", "invoice number", "invoice num", "invoice id", "inv no", "inv number",
             "facture no", "no de facture", "no facture", "numero de facture", "numero facture",
+            "facture numero",
         ),
         ("numero", "document no", "document number"),
-        ("ref", "reference", "invoice", "facture"),
+        ("ref", "reference", "invoice", "facture", "no"),
     ),
     FieldName.ISSUE_DATE: (
         (
