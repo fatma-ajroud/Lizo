@@ -10,6 +10,7 @@ dependencies = [
     "dateparser>=1.5,<2",
     "fastapi>=0.168,<0.169",
     "obstore>=0.12.1,<0.13",
+    "pillow>=13,<14",
     "psycopg[binary]>=3.3,<4",
     "pydantic-settings>=2.16,<3",
     "pypdfium2>=5.16,<6",
