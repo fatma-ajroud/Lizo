@@ -3,8 +3,9 @@ import { expect, test } from "vitest";
 
 import { App } from "./App";
 
-test("shows the product name as the page heading", () => {
+test("opens on the inbox, under the product name", () => {
   render(<App />);
 
-  expect(screen.getByRole("heading", { level: 1, name: "Lizo" })).toBeTruthy();
+  expect(screen.getByText("Lizo")).toBeTruthy();
+  expect(screen.getByRole("heading", { level: 1, name: "Add your invoices" })).toBeTruthy();
 });
