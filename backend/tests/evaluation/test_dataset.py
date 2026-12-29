@@ -1,4 +1,6 @@
 import hashlib
+import re
+from collections import Counter
 from collections.abc import Iterator
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -7,7 +9,7 @@ from threading import Thread
 
 import pytest
 
-from evaluation.dataset import Case, fetch, load_cases
+from evaluation.dataset import FILES, Case, fetch, load_cases
 
 TUNE = load_cases("tune")
 REPORT = load_cases("report")
@@ -31,8 +33,29 @@ def test_each_half_has_every_language_and_condition(cases: list[Case]) -> None:
     assert kinds == {(lang, cond) for lang in ("en", "fr") for cond in ("clean", "scan", "photo")}
 
 
+@pytest.mark.parametrize("cases", [TUNE, REPORT], ids=["tune", "report"])
+def test_each_half_is_balanced_between_the_languages(cases: list[Case]) -> None:
+    english, french = (
+        Counter(case.condition for case in cases if case.language == language)
+        for language in ("en", "fr")
+    )
+    assert english == french
+
+
 def test_links_point_to_a_version_that_cannot_change() -> None:
-    assert not [case.id for case in TUNE + REPORT if "/resolve/main/" in case.url]
+    links = [case.url for case in TUNE + REPORT if case.url]
+    assert not [link for link in links if not re.search(r"/[0-9a-f]{40}/", link)]
+
+
+def test_the_files_we_keep_are_the_expected_ones(tmp_path: Path) -> None:
+    kept = [case for case in TUNE + REPORT if case.url is None]
+    assert {fetch(case, tmp_path) for case in kept} == set(FILES.glob("*.pdf"))
+
+
+def test_a_kept_file_that_changed_is_refused(tmp_path: Path) -> None:
+    kept = next(case for case in REPORT if case.url is None)
+    with pytest.raises(ValueError, match="hash"):
+        fetch(kept.model_copy(update={"sha256": "0" * 64}), tmp_path)
 
 
 @pytest.fixture

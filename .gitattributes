@@ -1,2 +1,5 @@
 # Store text files with the same line endings on Windows, macOS and Linux
 * text=auto eol=lf
+
+# Never change the bytes of a PDF
+*.pdf binary

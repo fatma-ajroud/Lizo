@@ -15,6 +15,8 @@ from app.extraction.text import normalize_text
 Split = Literal["tune", "report"]
 
 MANIFEST = Path(__file__).with_name("manifest.json")
+# Invoices that have no link of their own, because their authors publish them in one big archive.
+FILES = Path(__file__).with_name("files")
 TUNE_PERCENT = 60
 
 
@@ -41,7 +43,7 @@ class Case(BaseModel):
     group: str
     language: Literal["en", "fr"]
     condition: Literal["clean", "scan", "photo"]
-    url: str
+    url: str | None = None  # without one, the file is in the "files" folder
     sha256: str
     expected: Expected
 
@@ -60,6 +62,12 @@ def load_cases(split: Split) -> list[Case]:
 
 def fetch(case: Case, cache_dir: Path) -> Path:
     """Download the file once. Raises ValueError if it is not the file we expect."""
+    if case.url is None:
+        path = FILES / f"{case.id}.pdf"
+        if hashlib.sha256(path.read_bytes()).hexdigest() != case.sha256:
+            raise ValueError(f"the hash of {path.name} is not the expected one")
+        return path
+
     name = case.id + Path(urlsplit(case.url).path).suffix
     files = pooch.create(
         path=cache_dir,
