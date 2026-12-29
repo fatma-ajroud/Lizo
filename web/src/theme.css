@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+
+/* The colours and font of Lizo's design. Each colour becomes a class, such as bg-ink or text-muted. */
+@theme {
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #0d0d0c;
+  --color-muted: #5b5c56;
+  --color-paper: #fbfcf6;
+  --color-panel: #e9e9e6;
+  --color-line: #dadbd3;
+  --color-mark: #fae36a; /* highlighter yellow: a value and its source */
+  --color-check: #f0906c; /* coral: something needs a person */
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+}
