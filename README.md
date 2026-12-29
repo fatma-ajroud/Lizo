@@ -1,3 +1,5 @@
+![Lizo reads English and French invoices and shows where every value came from](docs/brand/banner.svg)
+
 # Lizo
 
 [![Checks](https://github.com/fatma-ajroud/Lizo/actions/workflows/ci.yml/badge.svg)](https://github.com/fatma-ajroud/Lizo/actions/workflows/ci.yml)
@@ -37,7 +39,8 @@ for example to upload a PDF invoice.
 
 ## Run the web app
 
-You need [Node.js](https://nodejs.org/) 24 or newer.
+You need [Node.js](https://nodejs.org/) 24 or newer. Start the backend first, because the web app sends
+your invoices to it.
 
 ```bash
 cd web
