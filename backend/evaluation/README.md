@@ -18,7 +18,7 @@ Some files are the same invoice in several conditions, and some sellers sent sev
 ## Measure accuracy
 
 ```
-uv run python -m evaluation --split tune --pipeline empty
+uv run python -m evaluation --split tune --pipeline rules
 ```
 
 Each value gets one of four outcomes:
@@ -30,7 +30,10 @@ Each value gets one of four outcomes:
 
 The figure to watch is **verified but wrong**: how often a value that Lizo marked Verified is wrong.
 
-The `empty` pipeline answers nothing. It is the starting point that every real pipeline must beat.
+The pipelines:
+
+- `empty` answers nothing. It is the starting point that every real pipeline must beat.
+- `rules` reads the labels printed on the invoice. It only reads PDFs, so every picture counts as missing.
 
 ## Limits
 
